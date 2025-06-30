@@ -1,5 +1,3 @@
-import {Identity} from "@clockworklabs/spacetimedb-sdk";
-
 const subscriptionListeners = new Set<() => void>();
 export const onSubscriptionChange = (callback: () => void) => {
   subscriptionListeners.add(callback);
