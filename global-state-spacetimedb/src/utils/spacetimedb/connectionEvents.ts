@@ -21,3 +21,7 @@ export const notifyConnectionDisconnected = () => {
 export const notifyConnectionError = () => {
   connectionListeners.forEach(callback => callback());
 };
+
+export const cleanupConnectionListener = () => {
+  connectionListeners.clear();
+}

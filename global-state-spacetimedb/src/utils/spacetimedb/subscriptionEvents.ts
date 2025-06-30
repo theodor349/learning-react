@@ -9,3 +9,7 @@ export const notifySubscriptionApplied = () => {
 export const notifySubscriptionError = () => {
   subscriptionListeners.forEach(callback => callback());
 };
+
+export const cleanupSubscriptionListener = () => {
+  subscriptionListeners.clear();
+}
