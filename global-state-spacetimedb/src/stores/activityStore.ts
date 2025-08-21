@@ -1,6 +1,7 @@
 import {Activity, DbConnection} from "@/module_bindings";
 import {getDbConnection} from '@/utils/spacetimedb/connectionFactory';
 import {onSubscriptionChange} from "@/utils/spacetimedb/subscriptionEvents";
+import {reducer} from "next/dist/client/components/router-reducer/router-reducer";
 
 class ActivityStore {
   private listeners: Set<() => void> = new Set();
@@ -27,14 +28,18 @@ class ActivityStore {
       this.getConnection();
       return this.cachedSnapshot;
     } catch (error) {
-      // Return server snapshot if connection fails (e.g., during SSR)
-      console.warn('Failed to get activities:', error);
+      const isNotSSR = typeof window !== 'undefined'
+      if(isNotSSR)
+      {
+        // This would be an unexpected error on the client-side
+        console.error('Unexpected error while obtaining snapshot:', error);
+      }
       return this.serverSnapshot;
     }
   }
 
   public getServerSnapshot() {
-    // Return server snapshot during SSR, as we are not able to retrieve data on the server
+    // Return the same reference to prevent unnecessary SSR re-renders
     return this.serverSnapshot;
   }
 
@@ -46,6 +51,12 @@ class ActivityStore {
       this.connection.db.activity.onDelete((ctx, row) => this.updateSnapshot());
     }
     return this.connection;
+  }
+
+  public sendMessage(message: string){
+    if (this.connection) {
+      this.connection.reducers.addActivity(message, BigInt(1));
+    }
   }
 
   private updateSnapshot() {

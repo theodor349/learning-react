@@ -2,6 +2,7 @@
 
 import {useActivities} from "@/hooks/useActivities";
 import {useConnection} from "@/hooks/useConnection";
+import {activityStore} from "@/stores/activityStore";
 
 export  default function ActivityList() {
   const connection = useConnection();
@@ -10,7 +11,7 @@ export  default function ActivityList() {
   if(connection.error)
     return <div>Error: {connection.error.message}</div>;
 
-  if(!connection.isConnected)
+  if(!connection.isConnected || !connection.isSubscribed)
     return <div>Not connected</div>;
 
   return (
@@ -21,6 +22,9 @@ export  default function ActivityList() {
           {activity.name}
         </div>
       ))}
+      <button className={"hover:bg-gray-200"} onClick={() => activityStore.sendMessage("Message")}>
+        Send Message
+      </button>
     </div>
   );
 }

@@ -24,7 +24,7 @@ class ConnectionStore {
   }
 
   public getServerSnapshot() {
-    // Return server snapshot during SSR, as we are not able to retrieve data on the server
+    // Return the same reference to prevent unnecessary SSR re-renders
     return connectionStatus;
   }
 

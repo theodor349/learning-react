@@ -27,14 +27,17 @@ class CategoryStore {
       this.getConnection();
       return this.cachedSnapshot;
     } catch (error) {
-      // Return server snapshot if connection fails (e.g., during SSR)
-      console.warn('Failed to get categories:', error);
+      if(typeof window !== 'undefined')
+      {
+        // This would be an unexpected error on the client-side
+        console.error('Unexpected error while obtaining snapshot:', error);
+      }
       return this.serverSnapshot;
     }
   }
 
   public getServerSnapshot() {
-    // Return server snapshot during SSR, as we are not able to retrieve data on the server
+    // Return the same reference to prevent unnecessary SSR re-renders
     return this.serverSnapshot;
   }
 
